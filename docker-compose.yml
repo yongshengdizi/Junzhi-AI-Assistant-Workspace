@@ -1,0 +1,67 @@
+# Vidu S2 AI 助手 — 全栈编排（对应规范 §44 / §45）
+# 核心服务：frontend / backend(postgres/redis 可切换) / nginx
+# 默认 SQLite，开箱即跑；生产改 DATABASE_URL 为 postgres 并去掉注释
+
+services:
+  backend:
+    build:
+      context: ./apps/api
+      dockerfile: ../../docker/Dockerfile.api
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./vidu.db}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      VIDU_API_KEY: ${VIDU_API_KEY:-}
+      VIDU_REGION: ${VIDU_REGION:-global}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      VISION_PROVIDER: ${VISION_PROVIDER:-mock}
+      VISION_API_KEY: ${VISION_API_KEY:-}
+      ASR_PROVIDER: ${ASR_PROVIDER:-mock}
+      TTS_PROVIDER: ${TTS_PROVIDER:-mock}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      MCP_AUTO_APPROVE: ${MCP_AUTO_APPROVE:-false}
+      FILE_ROOT: /app/data
+      ENABLE_DEMO_MODE: ${ENABLE_DEMO_MODE:-true}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8077:8077"
+
+  frontend:
+    build:
+      context: ./apps/web
+      dockerfile: ../../docker/Dockerfile.web
+    ports:
+      - "5173:80"
+
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      - backend
+      - frontend
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"
+
+  # 生产用 Postgres（默认未启用，避免本地强依赖）
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_DB: vidu
+  #     POSTGRES_USER: vidu
+  #     POSTGRES_PASSWORD: vidu
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:

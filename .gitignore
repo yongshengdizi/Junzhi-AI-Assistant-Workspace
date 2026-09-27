@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.db
+apps/api/data/*.db
+
+# Node
+node_modules/
+apps/web/dist/
+
+# Env / secrets（§14：密钥绝不入库）
+.env
+.env.local
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Runtime cache / logs
+apps/api/data/tts_cache/
+*.log
+
+# WorkBuddy 工作区私有笔记（不入公开仓库）
+.workbuddy/
+
+# 原始生成素材（带水印的源图，可由清单与脚本再生，不入库）
+assets-src/

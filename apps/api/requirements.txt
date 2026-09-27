@@ -1,0 +1,30 @@
+# ---- Web 框架 ----
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+websockets>=12.0
+pydantic>=2.6
+
+# ---- 配置 ----
+python-dotenv>=1.0        # 显式加载 .env（不装则 config.py 退化为纯环境变量）
+
+# ---- 数据层 ----
+sqlalchemy>=2.0
+
+# ---- 网络 ----
+httpx>=0.27
+
+# ---- 文件解析（file_read 多格式支持）----
+python-docx>=1.1        # .docx
+openpyxl>=3.1           # .xlsx / .xlsm
+pypdf>=4.0              # .pdf
+send2trash>=1.8         # 回收站删除（跨平台，Windows 走系统回收站）
+
+# ---- 实时数字人 · 语音链路 ----
+edge-tts>=7.0           # TTS：Edge 神经语音，零成本、中文自然、带逐词时间轴（真口型来源）
+pypinyin>=0.51          # 汉字→拼音韵母，用于把「念到什么字」映射成「嘴张多大」
+# 可选：本地离线语音识别（不装则 ASR 走浏览器内置识别）
+# pip install faster-whisper
+
+# ---- 测试 ----
+pytest>=8.0

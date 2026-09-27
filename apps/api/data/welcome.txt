@@ -1,0 +1,3 @@
+# 欢迎使用 Vidu S2 AI 助手
+这是一个示例文件，用于演示 file_read 工具。
+你可以在对话框输入：读取文件 welcome.txt

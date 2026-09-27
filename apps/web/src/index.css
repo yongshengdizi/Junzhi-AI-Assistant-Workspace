@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(91, 140, 255, 0.18), transparent),
+    radial-gradient(900px 500px at 100% 0%, rgba(168, 85, 247, 0.14), transparent),
+    #0b0f1a;
+  color: #e8edf7;
+  overflow: hidden;
+}
+
+.glass {
+  background: rgba(20, 26, 40, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   数字人动态引擎（零成本本地动画，不依赖任何外部服务）
+   三层结构：视差层(rAF) / 姿态层(animation) / 呼吸层(animation)
+   ============================================================ */
+
+/* 呼吸：缩放锚点放在下方，模拟胸腔起伏而不整体漂移 */
+@keyframes avatarBreath {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50%      { transform: scale(1.012) translateY(-4px); }
+}
+.avatar-breath {
+  animation: avatarBreath 4.6s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+/* 说话时呼吸加快、幅度略大 */
+.avatar-breath-fast {
+  animation: avatarBreath 2.4s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+/* 姿态：随情绪切换，幅度都很克制，避免"演过了" */
+@keyframes avatarIdle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-2px) rotate(0.35deg); }
+}
+.avatar-posture-idle {
+  animation: avatarIdle 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes avatarThink {
+  0%, 100% { transform: translateY(3px) rotate(-0.5deg) scale(0.998); }
+  50%      { transform: translateY(5px) rotate(-0.9deg) scale(0.996); }
+}
+.avatar-posture-think {
+  animation: avatarThink 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes avatarHappy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35%      { transform: translateY(-7px) scale(1.008); }
+  70%      { transform: translateY(-2px) scale(1.002); }
+}
+.avatar-posture-happy {
+  animation: avatarHappy 1.5s ease-out;
+  transform-origin: 50% 100%;
+}
+
+@keyframes avatarNeg {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(3px) rotate(-1.2deg); }
+  60%      { transform: translateY(2px) rotate(1deg); }
+}
+.avatar-posture-neg {
+  animation: avatarNeg 0.6s ease-in-out;
+  transform-origin: 50% 100%;
+}
+
+@keyframes avatarListen {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  50%      { transform: rotate(1.1deg) translateX(2px); }
+}
+.avatar-posture-listen {
+  animation: avatarListen 2.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* 说话声波条 */
+@keyframes avatar-eq {
+  from { transform: scaleY(0.35); opacity: 0.55; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+
+/* 通用入场 */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.22s ease-out both; }
